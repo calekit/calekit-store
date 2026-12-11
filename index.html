@@ -24,7 +24,16 @@
     </nav>
 
     <div class="header-actions">
-      <button class="language-toggle" id="languageToggle" type="button" aria-label="Switch language">繁體中文</button>
+      <label class="language-label" for="languageSelect" data-i18n="languageLabel">Language</label>
+      <select id="languageSelect" class="language-select" aria-label="Choose language">
+        <option value="en">English</option>
+        <option value="zh-TW">繁體中文</option>
+        <option value="zh-CN">简体中文</option>
+        <option value="es">Español</option>
+        <option value="fr">Français</option>
+        <option value="de">Deutsch</option>
+      </select>
+
       <a class="basket-link" href="#shop">
         <span aria-hidden="true">◇</span>
         <span data-i18n="basket">Basket</span>
@@ -38,7 +47,7 @@
       <div class="hero-copy">
         <p class="eyebrow" data-i18n="eyebrow">INDEPENDENT ONLINE STORE</p>
 
-        <h1 data-i18n="heroTitle">
+        <h1 data-i18n-html="heroTitle">
           Practical finds.<br><em>Clear choices.</em>
         </h1>
 
@@ -46,8 +55,9 @@
           Discover practical products for work, technology and everyday life, selected with care.
         </p>
 
-        <a class="primary-button" href="#shop" data-i18n="explore">
-          Explore the collection <span>↗</span>
+        <a class="primary-button" href="#shop">
+          <span data-i18n="explore">Explore the collection</span>
+          <span aria-hidden="true">↗</span>
         </a>
 
         <div class="hero-note">
@@ -56,7 +66,7 @@
         </div>
       </div>
 
-      <div class="hero-art" aria-label="Abstract CALEKIT brand artwork">
+      <div class="hero-art" aria-hidden="true">
         <div class="art-orbit orbit-one"></div>
         <div class="art-orbit orbit-two"></div>
         <div class="art-core">
@@ -95,33 +105,33 @@
       </div>
 
       <div class="category-grid">
-        <a class="category-card category-engineering" href="#products" data-category="engineering">
+        <button class="category-card category-engineering" type="button" data-category="engineering">
           <span class="category-number">01 / 04</span>
           <span class="category-symbol">⌁</span>
           <span class="category-name" data-i18n="engineering">Engineering &amp; industrial supplies</span>
           <span class="category-arrow">↗</span>
-        </a>
+        </button>
 
-        <a class="category-card category-electronics" href="#products" data-category="electronics">
+        <button class="category-card category-electronics" type="button" data-category="electronics">
           <span class="category-number">02 / 04</span>
           <span class="category-symbol">⌘</span>
           <span class="category-name" data-i18n="electronics">Electronics &amp; accessories</span>
           <span class="category-arrow">↗</span>
-        </a>
+        </button>
 
-        <a class="category-card category-everyday" href="#products" data-category="everyday">
+        <button class="category-card category-everyday" type="button" data-category="everyday">
           <span class="category-number">03 / 04</span>
           <span class="category-symbol">＋</span>
           <span class="category-name" data-i18n="everyday">Everyday essentials</span>
           <span class="category-arrow">↗</span>
-        </a>
+        </button>
 
-        <a class="category-card category-digital" href="#products" data-category="digital">
+        <button class="category-card category-digital" type="button" data-category="digital">
           <span class="category-number">04 / 04</span>
           <span class="category-symbol">◇</span>
           <span class="category-name" data-i18n="digital">Digital products &amp; gift cards</span>
           <span class="category-arrow">↗</span>
-        </a>
+        </button>
       </div>
 
       <div class="product-heading" id="products">
@@ -141,23 +151,27 @@
         </label>
       </div>
 
+      <div class="filter-status">
+        <span id="activeFilter" data-i18n="allCategories">All categories</span>
+        <button type="button" id="clearFilter" class="text-button" data-i18n="clearFilter">
+          Clear filter
+        </button>
+      </div>
+
       <div class="product-grid" id="productGrid" aria-live="polite"></div>
 
-      <p class="no-results" id="noResults" data-i18n="emptyProducts">
-        There are no products listed here yet. Please check back soon.
-      </p>
+      <div class="empty-state" id="noResults">
+        <span class="empty-symbol">◇</span>
+        <h3 data-i18n="emptyTitle">Discover our collection</h3>
+        <p data-i18n="emptyProducts">No products match your search.</p>
+      </div>
     </section>
 
     <section class="about-section" id="about">
       <div class="about-mark">C<span>↗</span></div>
-
       <div>
         <p class="eyebrow" data-i18n="aboutEyebrow">THE IDEA BEHIND CALEKIT</p>
-
-        <h2 data-i18n="aboutTitle">
-          Practical products. Thoughtful choices.
-        </h2>
-
+        <h2 data-i18n="aboutTitle">Practical products. Thoughtful choices.</h2>
         <p data-i18n="aboutText">
           CALEKIT brings together useful products for work, technology and everyday life. We believe discovering the right product should be straightforward, with clear information and a dependable experience.
         </p>
@@ -169,9 +183,8 @@
         <p class="eyebrow" data-i18n="contactEyebrow">STAY IN TOUCH</p>
         <h2 data-i18n="contactTitle">We're here to help.</h2>
       </div>
-
       <p data-i18n="contactText">
-        For product enquiries and customer support, please use the contact details provided with your order or on our official channels.
+        For product enquiries and customer support, please contact us through our official channels.
       </p>
     </section>
   </main>
@@ -184,9 +197,7 @@
 
     <span>© <span id="year"></span> CALEKIT</span>
 
-    <span data-i18n="footerNote">
-      Independent online store · United Kingdom
-    </span>
+    <span data-i18n="footerNote">Independent online store</span>
   </footer>
 </body>
 </html>
