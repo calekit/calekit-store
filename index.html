@@ -1,29 +1,35 @@
+
 <!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="CALEKIT — practical products for work and everyday life.">
+  <meta name="description" content="CALEKIT — practical products for work, technology and everyday life.">
   <meta name="theme-color" content="#101d2b">
   <title>CALEKIT — Practical finds. Clear choices.</title>
   <link rel="stylesheet" href="styles.css">
   <script src="app.js" defer></script>
 </head>
 <body>
-  <div class="announcement" data-i18n="announcement">A new independent store is taking shape — more products coming soon.</div>
   <header class="site-header">
     <a class="brand" href="#" aria-label="CALEKIT home">
       <span class="brand-mark">C<span>↗</span></span>
       <span class="brand-name">CALEKIT</span>
     </a>
+
     <nav class="main-nav" aria-label="Main navigation">
       <a href="#shop" data-i18n="navShop">Shop</a>
       <a href="#about" data-i18n="navAbout">About</a>
       <a href="#contact" data-i18n="navContact">Contact</a>
     </nav>
+
     <div class="header-actions">
       <button class="language-toggle" id="languageToggle" type="button" aria-label="Switch language">繁體中文</button>
-      <a class="basket-link" href="#shop"><span aria-hidden="true">◇</span> <span data-i18n="basket">Basket</span> <small>0</small></a>
+      <a class="basket-link" href="#shop">
+        <span aria-hidden="true">◇</span>
+        <span data-i18n="basket">Basket</span>
+        <small id="basketCount">0</small>
+      </a>
     </div>
   </header>
 
@@ -31,24 +37,50 @@
     <section class="hero">
       <div class="hero-copy">
         <p class="eyebrow" data-i18n="eyebrow">INDEPENDENT ONLINE STORE</p>
-        <h1 data-i18n="heroTitle">Practical finds.<br><em>Clear choices.</em></h1>
-        <p class="hero-description" data-i18n="heroText">A growing collection of engineering essentials, useful technology and everyday products — selected with care.</p>
-        <a class="primary-button" href="#shop" data-i18n="explore">Explore the collection <span>↗</span></a>
-        <div class="hero-note"><span class="status-dot"></span><span data-i18n="heroNote">Our online store is in its first stage.</span></div>
+
+        <h1 data-i18n="heroTitle">
+          Practical finds.<br><em>Clear choices.</em>
+        </h1>
+
+        <p class="hero-description" data-i18n="heroText">
+          Discover practical products for work, technology and everyday life, selected with care.
+        </p>
+
+        <a class="primary-button" href="#shop" data-i18n="explore">
+          Explore the collection <span>↗</span>
+        </a>
+
+        <div class="hero-note">
+          <span class="status-dot"></span>
+          <span data-i18n="heroNote">Useful products. Clear information. Thoughtful choices.</span>
+        </div>
       </div>
+
       <div class="hero-art" aria-label="Abstract CALEKIT brand artwork">
         <div class="art-orbit orbit-one"></div>
         <div class="art-orbit orbit-two"></div>
-        <div class="art-core"><span>C</span><small>CALEKIT</small></div>
+        <div class="art-core">
+          <span>C</span>
+          <small>CALEKIT</small>
+        </div>
         <div class="art-label label-top">EST. 2026</div>
         <div class="art-label label-bottom">TOOLS · TECH · DAILY</div>
       </div>
     </section>
 
     <section class="trust-strip" aria-label="Store principles">
-      <div><span>01</span><strong data-i18n="principle1">Useful by design</strong></div>
-      <div><span>02</span><strong data-i18n="principle2">Clear information</strong></div>
-      <div><span>03</span><strong data-i18n="principle3">Built for the long term</strong></div>
+      <div>
+        <span>01</span>
+        <strong data-i18n="principle1">Useful by design</strong>
+      </div>
+      <div>
+        <span>02</span>
+        <strong data-i18n="principle2">Clear information</strong>
+      </div>
+      <div>
+        <span>03</span>
+        <strong data-i18n="principle3">Built for the long term</strong>
+      </div>
     </section>
 
     <section class="shop-section" id="shop">
@@ -57,90 +89,104 @@
           <p class="eyebrow" data-i18n="collectionEyebrow">THE COLLECTION</p>
           <h2 data-i18n="collectionTitle">Browse by category</h2>
         </div>
-        <p data-i18n="collectionText">A small beginning. A considered selection.</p>
+        <p data-i18n="collectionText">
+          Practical choices for work, technology and everyday life.
+        </p>
       </div>
 
       <div class="category-grid">
-        <a class="category-card category-engineering" href="#products">
-          <span class="category-number">01 / 03</span>
+        <a class="category-card category-engineering" href="#products" data-category="engineering">
+          <span class="category-number">01 / 04</span>
           <span class="category-symbol">⌁</span>
-          <span class="category-name" data-i18n="engineering">Engineering supplies</span>
+          <span class="category-name" data-i18n="engineering">Engineering &amp; industrial supplies</span>
           <span class="category-arrow">↗</span>
         </a>
-        <a class="category-card category-electronics" href="#products">
-          <span class="category-number">02 / 03</span>
+
+        <a class="category-card category-electronics" href="#products" data-category="electronics">
+          <span class="category-number">02 / 04</span>
           <span class="category-symbol">⌘</span>
-          <span class="category-name" data-i18n="electronics">Electronics</span>
+          <span class="category-name" data-i18n="electronics">Electronics &amp; accessories</span>
           <span class="category-arrow">↗</span>
         </a>
-        <a class="category-card category-everyday" href="#products">
-          <span class="category-number">03 / 03</span>
+
+        <a class="category-card category-everyday" href="#products" data-category="everyday">
+          <span class="category-number">03 / 04</span>
           <span class="category-symbol">＋</span>
           <span class="category-name" data-i18n="everyday">Everyday essentials</span>
+          <span class="category-arrow">↗</span>
+        </a>
+
+        <a class="category-card category-digital" href="#products" data-category="digital">
+          <span class="category-number">04 / 04</span>
+          <span class="category-symbol">◇</span>
+          <span class="category-name" data-i18n="digital">Digital products &amp; gift cards</span>
           <span class="category-arrow">↗</span>
         </a>
       </div>
 
       <div class="product-heading" id="products">
         <div>
-          <p class="eyebrow" data-i18n="featuredEyebrow">A FIRST LOOK</p>
-          <h2 data-i18n="featuredTitle">Featured products</h2>
+          <p class="eyebrow" data-i18n="featuredEyebrow">OUR COLLECTION</p>
+          <h2 data-i18n="featuredTitle">Explore products</h2>
         </div>
+
         <label class="search-box">
           <span aria-hidden="true">⌕</span>
-          <input id="productSearch" type="search" placeholder="Search products" data-i18n-placeholder="searchPlaceholder">
+          <input
+            id="productSearch"
+            type="search"
+            placeholder="Search products"
+            data-i18n-placeholder="searchPlaceholder"
+          >
         </label>
       </div>
 
-      <div class="demo-notice" data-i18n="demoNotice">Preview catalogue — these are demonstration items, not products currently available to buy.</div>
-      <div class="product-grid" id="productGrid">
-        <article class="product-card" data-search="digital multimeter engineering test meter">
-          <div class="product-visual visual-meter"><span>MEASURE / 01</span><div class="meter-shape"><i></i><b></b></div></div>
-          <div class="product-meta"><span data-i18n="engineering">Engineering supplies</span><span>DEMO 01</span></div>
-          <h3 data-i18n="productOne">Digital measuring tool</h3>
-          <p data-i18n="productOneDesc">A sample listing for a practical workshop essential.</p>
-          <span class="product-state" data-i18n="comingSoon">Product details coming soon</span>
-        </article>
-        <article class="product-card" data-search="wireless mouse electronics computer">
-          <div class="product-visual visual-mouse"><span>CONNECT / 02</span><div class="mouse-shape"></div></div>
-          <div class="product-meta"><span data-i18n="electronics">Electronics</span><span>DEMO 02</span></div>
-          <h3 data-i18n="productTwo">Wireless accessory</h3>
-          <p data-i18n="productTwoDesc">A sample listing for useful everyday technology.</p>
-          <span class="product-state" data-i18n="comingSoon">Product details coming soon</span>
-        </article>
-        <article class="product-card" data-search="organiser storage everyday home">
-          <div class="product-visual visual-organiser"><span>ORGANISE / 03</span><div class="organiser-shape"><i></i><i></i><i></i></div></div>
-          <div class="product-meta"><span data-i18n="everyday">Everyday essentials</span><span>DEMO 03</span></div>
-          <h3 data-i18n="productThree">Everyday organiser</h3>
-          <p data-i18n="productThreeDesc">A sample listing for a simple, useful item.</p>
-          <span class="product-state" data-i18n="comingSoon">Product details coming soon</span>
-        </article>
-      </div>
-      <p class="no-results" id="noResults" hidden data-i18n="noResults">No matching demonstration products.</p>
+      <div class="product-grid" id="productGrid" aria-live="polite"></div>
+
+      <p class="no-results" id="noResults" data-i18n="emptyProducts">
+        There are no products listed here yet. Please check back soon.
+      </p>
     </section>
 
     <section class="about-section" id="about">
       <div class="about-mark">C<span>↗</span></div>
+
       <div>
         <p class="eyebrow" data-i18n="aboutEyebrow">THE IDEA BEHIND CALEKIT</p>
-        <h2 data-i18n="aboutTitle">A useful store, built one step at a time.</h2>
-        <p data-i18n="aboutText">CALEKIT is an independent retail project bringing together practical products across work, technology and everyday life. We believe a good store should make discovering useful things straightforward.</p>
+
+        <h2 data-i18n="aboutTitle">
+          Practical products. Thoughtful choices.
+        </h2>
+
+        <p data-i18n="aboutText">
+          CALEKIT brings together useful products for work, technology and everyday life. We believe discovering the right product should be straightforward, with clear information and a dependable experience.
+        </p>
       </div>
     </section>
 
     <section class="contact-section" id="contact">
       <div>
         <p class="eyebrow" data-i18n="contactEyebrow">STAY IN TOUCH</p>
-        <h2 data-i18n="contactTitle">Something useful is on the way.</h2>
+        <h2 data-i18n="contactTitle">We're here to help.</h2>
       </div>
-      <p data-i18n="contactText">Our shop is being prepared. Product listings and customer support details will be added before launch.</p>
+
+      <p data-i18n="contactText">
+        For product enquiries and customer support, please use the contact details provided with your order or on our official channels.
+      </p>
     </section>
   </main>
 
   <footer class="site-footer">
-    <a class="brand footer-brand" href="#"><span class="brand-mark">C<span>↗</span></span><span class="brand-name">CALEKIT</span></a>
+    <a class="brand footer-brand" href="#">
+      <span class="brand-mark">C<span>↗</span></span>
+      <span class="brand-name">CALEKIT</span>
+    </a>
+
     <span>© <span id="year"></span> CALEKIT</span>
-    <span data-i18n="footerNote">Independent store · United Kingdom</span>
+
+    <span data-i18n="footerNote">
+      Independent online store · United Kingdom
+    </span>
   </footer>
 </body>
 </html>
